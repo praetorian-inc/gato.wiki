@@ -1,0 +1,59 @@
+# CLI Usage
+
+Gato is used by invoking `gato` or `praetorian-gato` from the command line after installing the package.
+
+![image](https://user-images.githubusercontent.com/2006441/211634645-4fd5971d-dcd1-415c-b09b-eb558cd4fe91.png)
+
+The `socks-proxy` and `http-proxy` arguments can be passed to route all traffic through a SOCKS or HTTP proxy. A use case for a SOCKS proxy would be to send traffic through a jump-box as part of a red-team engagement. The primary use case for the HTTP Proxy option would be to send both HTTPS and Git traffic through Burp.
+
+The tool currently requires a classic GitHub personal access token. This is either one you create or one that is compromised as part of a penetration test. Currently, the tool does not support fine-grained Personal Access Tokens. However, this functionality may be added in the future. The PAT must be entered by setting the `GH_TOKEN` environment variable or entering it upon a prompt.
+
+## Modules
+
+The tool has three modules, attack, enumerate, and search.
+
+### Attack
+
+The attack module offers the ability to create malicious workflow runs via two attack types:
+
+* **Workflow**
+* **Fork Pull Request**
+
+The workflow attack type requires a PAT with the `repo` and `workflow` scopes.
+
+The fork pull request attack type is intended to be used against public repositories and will typically use a PAT created by the tool user instead of a compromised PAT. To use the full feature set for the fork PR attack type, a token with `delete_repo`, `workflow`, and `repo` scope is necessary. 
+
+
+### Enumerate
+
+The enumerate module allows enumerating both private and public organizations using a GitHub personal access token. The tool, at minimum, requires a personal access token with the `repo` scope.
+
+If the `admin:org` scope exists, the tool will perform additional enumeration actions, such as listing organization-level self-hosted runners.
+
+The tool currently does **NOT** support performing enterprise-level enumeration.
+
+The enumeration tool supports 4 modes of operation:
+
+* Self Enumeration
+> Enumerates all organizations that the authenticated user associated with the PAT is a member of.
+* Organization Enumeration
+> This will enumerate a single organization and all accessible repositories within it. For organizations with a large number of repositories.
+* Repository Enumeration
+> This will enumerate a single repository in `Org/Repo` format.
+* Repositories Enumeration
+> This will enumerate a list of repositories in `Org/Repo` format.
+
+Additionally, there are several flags that apply to the enumeration module:
+
+* YAML Output
+> If set, saves any workflow yaml files within the repositories to a provided directory.
+* Skip Cloning
+> gato performs enumeration of workflow files by creating a sparse checkout of repositories. This only downloads the top-level files, along with the contents of the `.github` directory. Git clone events are included in the audit log for GitHub Enterprise Cloud customers. For details regarding the log footprint of this option, see [OpSec](https://github.com/praetorian-inc/gato/wiki/opsec)
+* Skip Runlog
+> Do not download any workflow run logs. This will speed up enumeration but may miss self-hosted runners for non-admin users. As of writing, this action does not generate any GitHub audit log events.
+
+### Search
+
+The search module is a lightweight wrapper around GitHub's code search API. It simply allows searching public organizations for cases where `self-hosted` is present in YAML files.
+
+This is a good starting point for assessing an organization because the repositories returned can be enumerated in depth using the enumerate module.
