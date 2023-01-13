@@ -35,15 +35,15 @@ The tool currently does **NOT** support performing enterprise-level enumeration.
 The enumeration tool supports 4 modes of operation:
 
 * Self Enumeration
-> Enumerates all organizations that the authenticated user associated with the PAT is a member of.
+> Enumerates all organizations the authenticated user associated with the PAT is a member of. This requires a token with at least the `repo` scope to function correctly.
 * Organization Enumeration
-> This will enumerate a single organization and all accessible repositories within it. For organizations with a large number of repositories.
+> This will enumerate a single organization and all accessible repositories within it. If the organization has hundreds or thousands of repositories, it is advisable to use the search feature to build a smaller list of repositories to enumerate.
 * Repository Enumeration
 > This will enumerate a single repository in `Org/Repo` format.
 * Repositories Enumeration
-> This will enumerate a list of repositories in `Org/Repo` format.
+> This will enumerate a list of repositories in `Org/Repo` format from a text file.
 
-Additionally, there are several flags that apply to the enumeration module:
+Additionally, several flags apply to the enumeration module:
 
 * YAML Output
 > If set, saves any workflow yaml files within the repositories to a provided directory.
@@ -54,6 +54,6 @@ Additionally, there are several flags that apply to the enumeration module:
 
 ### Search
 
-The search module is a lightweight wrapper around GitHub's code search API. It simply allows searching public organizations for cases where `self-hosted` is present in YAML files.
+The search module is a lightweight wrapper around GitHub's code search API. It allows searching organizations for cases where `self-hosted` is present in YAML files. This can be used for private organizations as well if the user has access to that repository.
 
-This is a good starting point for assessing an organization because the repositories returned can be enumerated in depth using the enumerate module.
+This is a good starting point for assessing an organization because the repositories returned can be enumerated in-depth using the enumerate module.
