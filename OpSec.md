@@ -10,7 +10,9 @@ Organizations on the GitHub Enterprise plan can query log events for `git clone`
 
 The `--skip-clones` flag should be used to perform enumeration using API GET requests only, which should not generate any audit log events. The primary method of detecting self-hosted runners will be downloading and parsing workflow run logs (or querying them from the organization/repository if the user is an administrator)
 
+In the future we hope to switch the YAML download feature to use the [Repository Contents API](https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#get-repository-content) which should reduce allow silent enumeration of YAML files.
+
 ## Attack
 
-Attacking a repository is an overt action. In a true Red-Team, you will be best served using a custom payload that blends within the noise present in the organization you are targeting. Gato does offer some options to tweak the IOCs that will be generated as part of the workflow push attack.
+Attacking a repository is an overt action. In a true Red Team, you will be best served using a custom payload that blends within the noise present in the organization you are targeting. Gato offers some options to tweak the IOCs generated as part of the workflow push attack. Examples of this are the branch name and the author of the commit.
 
