@@ -20,8 +20,12 @@ That is excellent! We welcome new contributions from the security community. Ple
 
 ## Maintainers
 
-This project was developed by the following engineers at Praetorian:
+The following engineers developed this project:
 
 * Adnan Khan [![Twitter](https://img.shields.io/twitter/follow/adnanthekhan?label=adnanthekhan&style=social)]
 * Mason Davis
 * Matt Jackoski
+
+## Logo
+
+We thank [Kaitlin York](https://kaitlinyorkdesign.wixsite.com/portfolio) for making such an awesome mascot logo.
