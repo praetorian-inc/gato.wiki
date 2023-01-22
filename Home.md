@@ -26,9 +26,9 @@ That is excellent! We welcome new contributions from the security community. Ple
 
 The following engineers developed this project:
 
-* Adnan Khan [![Twitter](https://img.shields.io/twitter/follow/adnanthekhan?label=adnanthekhan&style=social)]
+* Adnan Khan [![Twitter URL](https://img.shields.io/twitter/url/https/twitter.com/adnanthekhan.svg?style=social&label=Follow%20%40adnanthekhan)](https://twitter.com/adnanthekhan)
 * Mason Davis [![Twitter URL](https://img.shields.io/twitter/url/https/twitter.com/dasonmavis.svg?style=social&label=Follow%20%40dasonmavis)](https://twitter.com/dasonmavis)
-* Matt Jackoski
+* Matt Jackoski [![Twitter URL](https://img.shields.io/twitter/url/https/twitter.com/DSKoolaid.svg?style=social&label=Follow%20%40DSKoolaid)](https://twitter.com/DSKoolaid)
 
 ## Logo
 
