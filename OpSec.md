@@ -4,6 +4,10 @@ If you are a Red-Teamer seeking to assess a token's privileges without alerting 
 
 ## Enumeration
 
+### API Requests in Audit Log
+
+GitHub recently released a new feature that allows _all_ API requests made against an organization's private repository to be included in the audit log. This feature is currently in private beta, it is unlikely that most organizations are enrolled in this private beta and have detection engineering surrounding GET API requests. However, it can no longer be assumed that using gato without any git clone operations is 100% stealthy.
+
 ### Git Clone Logging
 
 Organizations on the GitHub Enterprise plan can query log events for `git clone` operations via the REST API. This means that if you use a compromised PAT to clone hundreds of repositories, and that organization is ingesting these logs into a SIEM, this could trigger an alert.
