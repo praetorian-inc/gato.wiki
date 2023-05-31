@@ -2,15 +2,19 @@
 
 # Welcome to the Gato Wiki!
 
-For information on how to install gato, please see the project's README!
+For information on how to install Gato, please see the project's README!
 
 ## What does Gato do?
 
 Gato, or GitHub Attack TOolkit, is intended for security professionals to evaluate the security of GitHub organizations, focusing on self-hosted runners.
 
+For Gato's next release, the intended use will be expanded beyond self-hosted runners to GitHub Actions.
+
 ## What Gato isn't
 
-Gato is not intended to be an all-encompassing enumeration tool for GitHub. Secrets stored and utilized for GitHub actions can also be accessed using a compromised PAT that can update workflow code. The topic of secret disclosure from GitHub Actions has been examined by many security researchers, and there are excellent resources that can be found online detailing how a threat actor could gain access to secrets.
+Gato is not intended to be an all-encompassing enumeration tool for GitHub. Gato does not attempt to look for secrets in commits themselves and (for the current release) does not enumerate general permissions to repositories and access to repository and/or organization-level secrets. To look for secrets in commits, we highly recommend checking out [Nosey Parker](https://github.com/praetorian-inc/noseyparker).
+
+In Gato's next release, we will add secret enumeration and reporting write or admin to repositories. This can help evaluate the blast radius of a compromised personal access token.
 
 ### Why release this tool?
 
