@@ -14,7 +14,9 @@ Organizations on the GitHub Enterprise plan can query log events for `git clone`
 
 The `--skip-clones` flag should be used to perform enumeration using API GET requests only, which should not generate any audit log events. The primary method of detecting self-hosted runners will be downloading and parsing workflow run logs (or querying them from the organization/repository if the user is an administrator)
 
-In the future we hope to switch the YAML download feature to use the [Repository Contents API](https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#get-repository-content) which should reduce allow silent enumeration of YAML files.
+In the future, we will switch the YAML download feature to use the [Repository Contents API](https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#get-repository-content), which should reduce allow silent enumeration of YAML files.
+
+Enumeration using API requests only is currently in the `dev` branch. This feature also has the added benefit of bypassing restrictions on cloning (such as when organizations require SSH authentication to be used for all `git` operations).
 
 ## Attack
 
